@@ -1,12 +1,12 @@
 <?php require __DIR__ . '/../app/init.php';
 
-$id = filter_var($_GET['id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+$id = filter_var($_GET['id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]); // GET-парамент
 if ($id === false) {
     http_response_code(400);
     exit('Некорректный номер заявки. Ожидается положительное целое число.');
 }
 
-$stmt = $pdo->prepare('SELECT id, title, description, room, status, created_at FROM tickets WHERE id = ?');
+$stmt = $pdo->prepare('SELECT id, title, description, room, status, created_at FROM tickets WHERE id = ?'); //выявление ошибки 400 и 404
 $stmt->execute([$id]);
 $ticket = $stmt->fetch();
 if ($ticket === false) {
@@ -14,7 +14,7 @@ if ($ticket === false) {
     exit('Заявка не найдена.');
 }
 ?>
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Карточка заявки</title>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Карточка заявки</title> 
 <link rel="stylesheet" href="style.css"></head><body><main><h1>Карточка заявки</h1>
 <h2><?= e($ticket['title']) ?></h2>
 <p>Номер: <?= e($ticket['id']) ?>. Кабинет: <?= e($ticket['room']) ?></p>
