@@ -11,7 +11,7 @@ $stmt->execute([$id]);
 $ticket = $stmt->fetch();
 if ($ticket === false) {
     http_response_code(404);
-    exit('Заявка не найдена.');
+    exit('Заявка не найдена.');                                                                              // 17-22 поля заявки 23-31 форма смены статуса
 }
 ?>
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Карточка заявки</title> 
@@ -20,7 +20,7 @@ if ($ticket === false) {
 <p>Номер: <?= e($ticket['id']) ?>. Кабинет: <?= e($ticket['room']) ?></p>
 <p><?= e($ticket['description']) ?></p><p>Создано: <?= e($ticket['created_at']) ?></p>
 <p>Статус: <?= e($ticket['status']) ?></p>
-<form method="post" action="status.php">
+<form method="post" action="status.php">                                               
 <?= csrf_field() ?><input type="hidden" name="id" value="<?= e($ticket['id']) ?>">
 <label>Новый статус <select name="status">
 <?php foreach (['new' => 'Новая', 'in_progress' => 'В работе', 'done' => 'Выполнена'] as $value => $label): ?>
@@ -28,4 +28,4 @@ if ($ticket === false) {
 <?php endforeach; ?>
 </select></label>
 <button type="submit">Сохранить статус</button></form>
-<a href="index.php">К списку</a></main></body></html>
+<a href="index.php">К списку</a></main></body></html>  
